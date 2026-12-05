@@ -8,7 +8,9 @@ const config: Configuration = {
     return files.length > 0 ? `pnpm exec oxfmt ${files.join(' ')}` : [];
   },
   '*.{json,jsonc,yml,yaml}': (filenames) => {
-    const files = filenames.filter((f) => !f.includes('pnpm-lock.yaml'));
+    const files = filenames.filter(
+      (f) => !f.includes('pnpm-lock.yaml') && !f.includes('/tests/fixtures/')
+    );
     return files.length > 0 ? `pnpm exec oxfmt ${files.join(' ')}` : [];
   },
   '*.{js,ts,mjs,cjs}': (filenames) => [

@@ -1,0 +1,13 @@
+{
+  "version": 0,
+  "roles": {
+    "customer": {
+    }
+  },
+  "person": {
+     "salutation": "Frau",
+     "firstName": "Inge",
+     "lastName": "Musterfrau"
+  },
+  "note": "Notizen"
+}

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2023-05-11T17:12:31.233+02:00",
+  "status": 406,
+  "error": "Not Acceptable",
+  "path": "/v1/invoices",
+  "traceId": "90d78d0777be",
+  "message": "Validation failed for request. Please see details list for specific causes.",
+  "details": [
+    {
+      "violation": "NOTNULL",
+      "field": "lineItems[0].unitPrice.taxRatePercentage",
+      "message": "darf nicht leer sein"
+    }
+  ]
+}

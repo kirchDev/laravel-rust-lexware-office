@@ -4,3 +4,7 @@
 # Keep generated/managed files out of diffs and language stats.
 pnpm-lock.yaml linguist-generated=true
 CHANGELOG.md linguist-generated=true
+
+# Preserve the exact bytes of the upstream examples and signing key.
+tests/fixtures/** -text
+resources/webhook-public.pem -text
