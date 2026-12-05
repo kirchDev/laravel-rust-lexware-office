@@ -10,6 +10,8 @@
     "CHANGELOG.md",
     "pnpm-lock.yaml",
     "README.md",
-    "AGENTS.md"
+    "AGENTS.md",
+    "target/**",
+    "tests/fixtures/**"
   ]
 }
