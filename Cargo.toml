@@ -18,7 +18,7 @@ name = "laravel_lexware_office"
 
 [dependencies]
 async-stream = "0.3"
-base64 = "0.22"
+base64 = "0.23"
 futures-core = "0.3"
 futures-util = "0.3"
 httpdate = "1"
