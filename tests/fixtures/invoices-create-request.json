@@ -1,0 +1,52 @@
+{
+ "archived": false,
+  "voucherDate": "2023-02-22T00:00:00.000+01:00",
+   "address": {
+   "name": "Bike & Ride GmbH & Co. KG",
+    "supplement": "Gebäude 10",
+    "street": "Musterstraße 42",
+    "city": "Freiburg",
+    "zip": "79112",
+    "countryCode": "DE"
+  },
+  "lineItems": [
+    {
+      "type": "custom",
+      "name": "Energieriegel Testpaket",
+      "quantity": 1,
+      "unitName": "Stück",
+      "unitPrice": {
+        "currency": "EUR",
+        "netAmount": 5,
+        "taxRatePercentage": 0
+      },
+      "discountPercentage": 0
+    },
+    {
+      "type": "text",
+      "name": "Strukturieren Sie Ihre Belege durch Text-Elemente.",
+      "description": "Das hilft beim Verständnis"
+    }
+  ],
+  "totalPrice": {
+    "currency": "EUR"
+   },
+  "taxConditions": {
+    "taxType": "net"
+  },
+  "paymentConditions": {
+    "paymentTermLabel": "10 Tage - 3 %, 30 Tage netto",
+    "paymentTermDuration": 30,
+    "paymentDiscountConditions": {
+      "discountPercentage": 3,
+      "discountRange": 10
+    }
+  },
+  "shippingConditions": {
+    "shippingDate": "2023-04-22T00:00:00.000+02:00",
+    "shippingType": "delivery"
+  },
+  "title": "Rechnung",
+  "introduction": "Ihre bestellten Positionen stellen wir Ihnen hiermit in Rechnung",
+  "remark": "Vielen Dank für Ihren Einkauf"
+}

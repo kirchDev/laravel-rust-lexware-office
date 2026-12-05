@@ -1,0 +1,11 @@
+{
+  "title": "Lexware buchhaltung Premium 2024",
+  "type": "PRODUCT",
+  "unitName": "Download-Code",
+  "articleNumber": "LXW-BUHA-2024-001",
+  "price": {
+    "netPrice": 61.90,
+    "leadingPrice": "NET",
+    "taxRate": 19
+  }
+}

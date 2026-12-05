@@ -1,0 +1,11 @@
+{
+  "IssueList": [
+    {
+      "i18nKey": "missing_entity",
+      "source": "company.name",
+      "type": "validation_failure",
+      "additionalData": null,
+      "args": null
+    }
+  ]
+}
