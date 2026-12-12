@@ -22,7 +22,7 @@ base64 = "0.22"
 futures-core = "0.3"
 futures-util = "0.3"
 httpdate = "1"
-laravel-rust = { version = "0.1.4", default-features = false }
+laravel-rust = { version = "0.3.0", default-features = false }
 openssl = "0.10"
 rand = "0.9"
 serde = { version = "1", features = ["derive"] }
