@@ -1,10 +1,11 @@
 //! HTTP failures, transport errors, and invalid local arguments.
 
-use std::{fmt, sync::LazyLock};
+use std::fmt;
 
 use laravel::http::client;
-use serde_json::{Map, Value};
 use thiserror::Error;
+
+pub use crate::error_value::{ErrorObject, ErrorValue};
 
 pub type Result<T> = std::result::Result<T, LexwareOfficeException>;
 
@@ -13,7 +14,7 @@ pub type Result<T> = std::result::Result<T, LexwareOfficeException>;
 pub struct HttpFailure {
     pub status: Option<u16>,
     pub message: String,
-    pub error: Map<String, Value>,
+    pub error: ErrorObject,
 }
 
 impl fmt::Display for HttpFailure {
@@ -78,16 +79,17 @@ impl LexwareOfficeException {
     }
 
     /// The upstream error object, or an empty map when no object was returned.
-    pub fn error(&self) -> &Map<String, Value> {
-        static EMPTY: LazyLock<Map<String, Value>> = LazyLock::new(Map::new);
+    pub fn error(&self) -> &ErrorObject {
         match self {
             Self::SubscriptionReplacementFailed { source, .. } => source.error(),
-            _ => self.http_failure().map_or(&EMPTY, |failure| &failure.error),
+            _ => self
+                .http_failure()
+                .map_or(ErrorObject::EMPTY, |failure| &failure.error),
         }
     }
 
     /// The original issue objects from either Lexware validation format.
-    pub fn issues(&self) -> Vec<&Value> {
+    pub fn issues(&self) -> Vec<&ErrorValue> {
         let Self::Validation(failure) = self else {
             return Vec::new();
         };
@@ -96,7 +98,7 @@ impl LexwareOfficeException {
             .get("details")
             .filter(|value| !value.is_null())
             .or_else(|| failure.error.get("IssueList"))
-            .and_then(Value::as_array)
+            .and_then(ErrorValue::as_array)
             .into_iter()
             .flatten()
             .filter(|issue| issue.is_object())
