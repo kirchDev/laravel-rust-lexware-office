@@ -5,6 +5,7 @@ pub mod data;
 mod decimal;
 pub mod enums;
 pub mod error;
+mod error_value;
 pub mod events;
 mod pacer;
 mod provider;

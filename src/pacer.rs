@@ -107,6 +107,6 @@ fn pacing_timeout() -> Error {
     Error::RateLimited(HttpFailure {
         status: None,
         message: "Timed out waiting for the local rate limit.".into(),
-        error: serde_json::Map::new(),
+        error: Default::default(),
     })
 }
