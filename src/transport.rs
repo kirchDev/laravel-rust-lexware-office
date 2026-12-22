@@ -6,12 +6,12 @@ use futures_util::TryStreamExt;
 use laravel::axum::body::Bytes;
 use laravel::http::{Method, client};
 use serde::Serialize;
-use serde_json::{Map, Number, Value, value::RawValue};
+use serde_json::value::RawValue;
 use sha2::{Digest, Sha256};
 
 use crate::data::{DownloadedFile, Record};
 use crate::enums::MediaType;
-use crate::error::{HttpFailure, LexwareOfficeException as Error, Result};
+use crate::error::{ErrorObject, ErrorValue, HttpFailure, LexwareOfficeException as Error, Result};
 use crate::{LexwareOfficeConfig, pacer};
 
 pub(crate) type Query = Vec<(&'static str, String)>;
@@ -166,7 +166,7 @@ impl Transport {
                 Error::Unauthorized(HttpFailure {
                     status: None,
                     message: "Configure LEXWARE_OFFICE_API_KEY.".to_owned(),
-                    error: Map::new(),
+                    error: Default::default(),
                 })
             })?;
         let gateway = self
@@ -249,7 +249,7 @@ fn failure(response: &client::Response) -> Error {
         .unwrap_or_default();
     let message = error
         .get("message")
-        .and_then(Value::as_str)
+        .and_then(ErrorValue::as_str)
         .map_or_else(|| format!("Lexware Office HTTP {status}"), str::to_owned);
     let failure = HttpFailure {
         status: Some(status),
@@ -292,14 +292,15 @@ fn retry_after(value: &str, now: i64) -> Duration {
 fn decode_error_fields(
     fields: BTreeMap<String, &RawValue>,
     depth: usize,
-) -> serde_json::Result<Map<String, Value>> {
+) -> serde_json::Result<ErrorObject> {
     fields
         .into_iter()
         .map(|(key, raw)| Ok((key, decode_error_value(raw, depth + 1)?)))
-        .collect()
+        .collect::<serde_json::Result<_>>()
+        .map(ErrorObject)
 }
 
-fn decode_error_value(raw: &RawValue, depth: usize) -> serde_json::Result<Value> {
+fn decode_error_value(raw: &RawValue, depth: usize) -> serde_json::Result<ErrorValue> {
     if depth >= 128 {
         return Err(serde::de::Error::custom(
             "Error object exceeds maximum JSON depth.",
@@ -307,17 +308,18 @@ fn decode_error_value(raw: &RawValue, depth: usize) -> serde_json::Result<Value>
     }
     let text = raw.get();
     match text.as_bytes().first() {
-        Some(b'{') => decode_error_fields(serde_json::from_str(text)?, depth).map(Value::Object),
+        Some(b'{') => {
+            decode_error_fields(serde_json::from_str(text)?, depth).map(ErrorValue::Object)
+        }
         Some(b'[') => serde_json::from_str::<Vec<&RawValue>>(text)?
             .into_iter()
             .map(|item| decode_error_value(item, depth + 1))
             .collect::<serde_json::Result<Vec<_>>>()
-            .map(Value::Array),
-        // RawValue has already validated the JSON before its number lexeme reaches this branch.
-        Some(b'-' | b'0'..=b'9') => Ok(Value::Number(Number::from_string_unchecked(
-            text.to_owned(),
-        ))),
-        _ => serde_json::from_str(text),
+            .map(ErrorValue::Array),
+        Some(b'"') => serde_json::from_str(text).map(ErrorValue::String),
+        Some(b't' | b'f') => serde_json::from_str(text).map(ErrorValue::Bool),
+        Some(b'n') => Ok(ErrorValue::Null),
+        _ => serde_json::from_str(text).map(ErrorValue::Number),
     }
 }
 
