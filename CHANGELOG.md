@@ -1,5 +1,11 @@
 # Changelog
 
+# 0.2.0 (2026-12-22)
+
+## ⚠ BREAKING CHANGES
+
+- compile with current serde_json releases (#18, [07b98f6](https://github.com/kirchdev/laravel-rust-lexware-office/commit/07b98f6be78f8fa954ea3d6698ee8e77ed446100))
+
 ## 0.1.0 (2026-12-05)
 
 
