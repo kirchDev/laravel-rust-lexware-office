@@ -93,7 +93,7 @@ Target `dev` and run the full gate locally. HTTP tests use Laravel for Rust's fa
 
 ## 🛣️ Versioning
 
-Releases follow [Semantic Versioning](https://semver.org/) through [release-please](https://github.com/googleapis/release-please). [Changelog](CHANGELOG.md)
+Releases follow [Semantic Versioning](https://semver.org/) through [bumpthis](https://github.com/kirchDev/bumpthis). [Changelog](CHANGELOG.md)
 
 ## 📄 License
 
