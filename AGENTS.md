@@ -2,7 +2,7 @@
 
 ## Commands
 
-Run `pnpm install` once. The gate is `verify` in `.tituskirch-skills.json`. Use `pnpm check:fix` for the template tooling and `cargo fmt --all` for Rust. Branch off `dev` and target `dev` in PRs. Use Conventional Commits and keep the Husky hooks enabled.
+Run `pnpm install` once. The full local check is `pnpm check && cargo fmt --all --check && cargo clippy --all-features --all-targets -- -D warnings && cargo test && cargo deny check`. Use `pnpm check:fix` for the template tooling and `cargo fmt --all` for Rust. Branch off `dev` and target `dev` in PRs. Use Conventional Commits and keep the Husky hooks enabled.
 
 ## Architecture
 
