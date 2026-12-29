@@ -24,7 +24,7 @@ Read the exact invoice total from `invoice.total_price.total_gross_amount` as a 
 
 ## 📦 Installation
 
-Requires Rust 1.99 or later, Laravel for Rust 0.1 and OpenSSL development libraries.
+Requires Rust 1.99 or later, Laravel for Rust 0.7 and OpenSSL development libraries.
 
 ```bash
 cargo add laravel-rust-lexware-office
