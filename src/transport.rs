@@ -9,7 +9,7 @@ use serde::Serialize;
 use serde_json::value::RawValue;
 use sha2::{Digest, Sha256};
 
-use crate::data::{DownloadedFile, Record};
+use crate::data::{DownloadedFile, Record, decode_list};
 use crate::enums::MediaType;
 use crate::error::{ErrorObject, ErrorValue, HttpFailure, LexwareOfficeException as Error, Result};
 use crate::{LexwareOfficeConfig, pacer};
@@ -60,6 +60,14 @@ impl Transport {
         Ok((response.status().as_u16(), decode(&response)?))
     }
 
+    pub(crate) async fn list<T: Record>(&self, path: &str) -> Result<Vec<T>> {
+        let response = self
+            .request(Method::GET, path, &Query::new(), None, "application/json")
+            .await?;
+        decode_list(response.bytes())
+            .map_err(|source| malformed(response.status().as_u16(), source))
+    }
+
     pub(crate) async fn write<T: Record>(
         &self,
         method: Method,
@@ -99,7 +107,13 @@ impl Transport {
         })
     }
 
-    pub(crate) async fn upload<T: Record>(&self, filename: &str, contents: &[u8]) -> Result<T> {
+    pub(crate) async fn upload<T: Record>(
+        &self,
+        path: &str,
+        filename: &str,
+        contents: &[u8],
+        fields: &[(&'static str, &'static str)],
+    ) -> Result<T> {
         use client::reqwest::multipart::{Form, Part};
 
         if filename.contains(char::is_control) {
@@ -127,7 +141,11 @@ impl Transport {
             .map_err(Error::Multipart)?;
 
         // Encode once so retries send the same bytes and multipart boundary.
-        let form = Form::new().part("file", file).text("type", "voucher");
+        let form = fields
+            .iter()
+            .fold(Form::new().part("file", file), |form, &(name, value)| {
+                form.text(name, value)
+            });
         let content_type = format!("multipart/form-data; boundary={}", form.boundary());
         let body: Vec<Bytes> = form
             .into_stream()
@@ -140,7 +158,7 @@ impl Transport {
             &self
                 .request(
                     Method::POST,
-                    "files",
+                    path,
                     &Query::new(),
                     payload,
                     "application/json",

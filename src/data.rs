@@ -6,9 +6,11 @@ use serde::de::{self, DeserializeOwned, Visitor, value::MapAccessDeserializer};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::value::RawValue;
 
+pub use crate::bookkeeping::*;
 pub use crate::decimal::{Decimal, InvalidDecimal};
 use crate::enums::*;
-pub use crate::vouchers::{CreditNote, Invoice, Quotation};
+pub use crate::reference::*;
+pub use crate::vouchers::*;
 
 /// Read a record from a JSON object. Unknown fields are ignored.
 pub trait Record: DeserializeOwned {
@@ -19,6 +21,10 @@ pub trait Record: DeserializeOwned {
 
 pub(crate) fn decode_object<T: Record>(raw: &RawValue) -> serde_json::Result<T> {
     T::from_json(raw.get())
+}
+
+pub(crate) fn decode_list<T: Record>(json: &[u8]) -> serde_json::Result<Vec<T>> {
+    serde_json::from_slice(json).map(unwrap_objects)
 }
 
 // Serde structs can also deserialize from sequences. The wire records require JSON objects,
@@ -84,14 +90,6 @@ pub struct ActionResult {
 }
 
 impl Record for ActionResult {}
-
-#[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Document {
-    pub document_file_id: String,
-}
-
-impl Record for Document {}
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]

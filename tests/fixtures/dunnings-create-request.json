@@ -1,0 +1,43 @@
+{
+  "archived": false,
+  "voucherDate": "2023-07-22T00:00:00.000+02:00",
+  "address": {
+    "name": "Bike & Ride GmbH & Co. KG",
+    "supplement": "Gebäude 10",
+    "street": "Musterstraße 42",
+    "city": "Freiburg",
+    "zip": "79112",
+    "countryCode": "DE"
+  },
+  "lineItems": [
+    {
+      "type": "custom",
+      "name": "Energieriegel Testpaket",
+      "quantity": 1,
+      "unitName": "Stück",
+      "unitPrice": {
+        "currency": "EUR",
+        "netAmount": 5,
+        "taxRatePercentage": 0
+      },
+      "discountPercentage": 0
+    },
+    {
+      "type": "text",
+      "name": "Strukturieren Sie Ihre Belege durch Text-Elemente.",
+      "description": "Das hilft beim Verständnis"
+    }
+  ],
+  "totalPrice": {
+    "currency": "EUR",
+    "totalNetAmount": 15.0,
+    "totalGrossAmount": 17.85,
+    "totalTaxAmount": 2.85
+  },
+  "taxConditions": {
+    "taxType": "net"
+  },
+  "title": "Mahnung",
+  "introduction": "Wir bitten Sie, die nachfolgend aufgelisteten Lieferungen/Leistungen unverzüglich zu begleichen.",
+  "remark": "Sollten Sie den offenen Betrag bereits beglichen haben, betrachten Sie dieses Schreiben als gegenstandslos."
+}
