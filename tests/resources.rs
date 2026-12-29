@@ -370,8 +370,8 @@ async fn restarts_paginated_queries_and_keeps_each_filter(_app: Application) {
     let contacts = client
         .contacts()
         .list(ContactFilters {
-            name: Some("A & B".into()),
-            email: Some("a+b@example.com".into()),
+            name: Some("johnson & partner <Ä> &amp; &lt;x&gt; &amp".into()),
+            email: Some("a+b&c@example.com".into()),
             number: Some(0),
             customer: Some(false),
             vendor: Some(true),
@@ -423,8 +423,11 @@ async fn restarts_paginated_queries_and_keeps_each_filter(_app: Application) {
         let expected = if index < 3 {
             assert_eq!(url.path(), "/v1/contacts");
             vec![
-                ("name", "A & B"),
-                ("email", "a+b@example.com"),
+                (
+                    "name",
+                    "johnson &amp; partner &lt;Ä&gt; &amp; &lt;x&gt; &amp;amp",
+                ),
+                ("email", "a+b&amp;c@example.com"),
                 ("number", "0"),
                 ("customer", "false"),
                 ("vendor", "true"),

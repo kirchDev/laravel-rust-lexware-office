@@ -30,6 +30,26 @@ fn filter(query: &mut Query, key: &'static str, value: Option<impl ToString>) {
     }
 }
 
+/// Encode text for the filters that Lexware compares with HTML-encoded data. Existing entities
+/// stay as they are.
+fn search_text(value: &str) -> String {
+    let mut encoded = String::with_capacity(value.len());
+    for (index, character) in value.char_indices() {
+        match character {
+            '&' if !["&amp;", "&lt;", "&gt;"]
+                .iter()
+                .any(|entity| value[index..].starts_with(entity)) =>
+            {
+                encoded.push_str("&amp;");
+            }
+            '<' => encoded.push_str("&lt;"),
+            '>' => encoded.push_str("&gt;"),
+            other => encoded.push(other),
+        }
+    }
+    encoded
+}
+
 /// Filters for a fresh contacts query. The default page size is 25.
 #[derive(Clone, Debug)]
 pub struct ContactFilters {
@@ -107,8 +127,12 @@ impl Contacts<'_> {
 
     pub fn list(&self, filters: ContactFilters) -> Result<Pages<Contact>> {
         let mut query = Query::new();
-        filter(&mut query, "name", filters.name);
-        filter(&mut query, "email", filters.email);
+        filter(&mut query, "name", filters.name.as_deref().map(search_text));
+        filter(
+            &mut query,
+            "email",
+            filters.email.as_deref().map(search_text),
+        );
         filter(&mut query, "number", filters.number);
         filter(&mut query, "customer", filters.customer);
         filter(&mut query, "vendor", filters.vendor);
