@@ -11,6 +11,7 @@ Run `pnpm install` once. The full local check is `pnpm check && cargo fmt --all 
 ## Things that are easy to get wrong
 
 - Use `Decimal` for quantities, money and rates. Wire numbers retain their original lexeme. Writes omit nulls and server-managed fields, and a contact role writes as `{}`.
+- Lexware compares some text filters with HTML-encoded data. Encode `&`, `<` and `>` in the contact filters `name` and `email`, but not in article filters.
 - Contact and article updates use the version from the latest read. Use the ID in `ActionResult` to fetch a record after a write.
 - Count every HTTP attempt, including retries, in the shared one-second window. Adjacent windows can admit a burst of twice the configured rate. Keep the same multipart bytes and boundary on replay.
 - Workers sharing an API key need a common clock, rate, physical cache namespace and atomic add and increment. Check failover and storage driver consistency in the application. Process-local caches coordinate only workers sharing that instance. For mixed-language Redis, match prefixes and use plain integer counters with compatible codecs.
