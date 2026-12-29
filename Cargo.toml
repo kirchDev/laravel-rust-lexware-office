@@ -18,16 +18,16 @@ name = "laravel_lexware_office"
 
 [dependencies]
 async-stream = "0.3"
-base64 = "0.22"
+base64 = "0.23"
 futures-core = "0.3"
 futures-util = "0.3"
 httpdate = "1"
 laravel-rust = { version = "0.1.4", default-features = false }
 openssl = "0.10"
-rand = "0.9"
+rand = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value", "arbitrary_precision"] }
-sha2 = "0.10"
+sha2 = "0.11"
 thiserror = "2"
 tokio = { version = "1", features = ["fs", "time"] }
 url = "2"

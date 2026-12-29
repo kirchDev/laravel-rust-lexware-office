@@ -11,7 +11,7 @@ This project follows the Contributor Covenant. [Code of Conduct](CODE_OF_CONDUCT
 
 ## Development setup
 
-Install Rust 1.99 or later with rustfmt and Clippy, cargo-deny, OpenSSL development libraries, Node 24 and pnpm 12. Run `pnpm install` to install the repository tools and activate Husky.
+Install Rust 1.99 or later with rustfmt and Clippy, cargo-deny, OpenSSL development libraries, Node 26 and pnpm 12. Run `pnpm install` to install the repository tools and activate Husky.
 
 ```bash
 pnpm check && cargo fmt --all --check && cargo clippy --all-features --all-targets -- -D warnings && cargo test && cargo deny check
