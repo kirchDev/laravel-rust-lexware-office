@@ -175,7 +175,11 @@ impl Transport {
             .map_err(|message| Error::Configuration(message.clone()))?;
         let url = format!("{gateway}{path}");
 
-        let pace_key = format!("lexware-office:rate:{:x}", Sha256::digest(token));
+        let digest: String = Sha256::digest(token)
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect();
+        let pace_key = format!("lexware-office:rate:{digest}");
         let attempt_timeout = Duration::from_secs(cfg.timeout);
         let store = cfg
             .cache_store
