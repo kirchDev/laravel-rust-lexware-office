@@ -1,0 +1,12 @@
+[
+    {
+        "id": "0dda299a-b5db-11ee-93dd-1755da51b5dc",
+        "name": "Standard",
+        "default": true
+    },
+    {
+        "id": "1ecf228c-b5db-11ee-bdaa-bbbd077b15cd",
+        "name": "Alternate layout",
+        "default": false
+    }
+]

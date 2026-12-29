@@ -1,0 +1,18 @@
+{
+  "type": "salesinvoice",
+  "voucherNumber": "123-456",
+  "voucherDate": "2023-06-28",
+  "shippingDate": "2023-07-02",
+  "dueDate": "2023-07-05",
+  "totalGrossAmount": 119.00,
+  "totalTaxAmount": 19.00,
+  "taxType": "gross",
+  "useCollectiveContact": true,
+  "remark": "Bestellung von Max Mustermann.",
+  "voucherItems": [{
+    "amount": 119.00,
+    "taxAmount": 19.00,
+    "taxRatePercent": 19,
+    "categoryId": "8f8664a8-fd86-11e1-a21f-0800200c9a66"
+    }]
+}

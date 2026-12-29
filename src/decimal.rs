@@ -57,3 +57,12 @@ impl<'de> Deserialize<'de> for Decimal {
         Self::new(raw.get()).map_err(de::Error::custom)
     }
 }
+
+/// Reads a decimal that Lexware may quote. Every other decimal requires a JSON number.
+pub(crate) fn quoted_decimal<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Decimal, D::Error> {
+    let raw = Box::<RawValue>::deserialize(deserializer)?;
+    let quoted = serde_json::from_str::<String>(raw.get());
+    Decimal::new(quoted.as_deref().unwrap_or(raw.get())).map_err(de::Error::custom)
+}

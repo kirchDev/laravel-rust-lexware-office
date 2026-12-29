@@ -35,7 +35,11 @@ fn configure(rate: &str) -> ApplicationBuilder {
 }
 
 fn window(second: i64) -> String {
-    format!("lexware-office:rate:{:x}:{second}", Sha256::digest(KEY))
+    let digest: String = Sha256::digest(KEY)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    format!("lexware-office:rate:{digest}:{second}")
 }
 
 fn start() -> Timestamp {
