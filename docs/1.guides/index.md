@@ -1,6 +1,6 @@
 ---
 title: Guides
-description: Receive events and download the document behind a sales voucher.
+description: Receive events, download sales documents and book vouchers.
 ---
 
 ::page-cards

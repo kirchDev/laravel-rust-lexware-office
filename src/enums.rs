@@ -4,20 +4,23 @@ use serde::{Deserialize, Serialize};
 
 pub use crate::events::EventType;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
-#[serde(rename_all = "UPPERCASE")]
-pub enum ArticleType {
-    Product,
-    Service,
-}
+// One list per enum keeps the serde name and `as_str` identical.
+macro_rules! wire_enums {
+    ($($(#[$meta:meta])* $name:ident { $($(#[$attr:meta])* $case:ident => $wire:literal),+ $(,)? })+) => {
+        $(
+            $(#[$meta])*
+            #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
+            pub enum $name {
+                $($(#[$attr])* #[serde(rename = $wire)] $case),+
+            }
 
-impl ArticleType {
-    pub(crate) fn as_str(self) -> &'static str {
-        match self {
-            Self::Product => "PRODUCT",
-            Self::Service => "SERVICE",
-        }
-    }
+            impl $name {
+                pub fn as_str(self) -> &'static str {
+                    match self { $(Self::$case => $wire),+ }
+                }
+            }
+        )+
+    };
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
@@ -69,18 +72,6 @@ pub enum ShippingType {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum VoucherStatus {
-    Draft,
-    Open,
-    Paid,
-    PaidOff,
-    Voided,
-    Accepted,
-    Rejected,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, Serialize)]
 pub enum ElectronicDocumentProfile {
     #[serde(rename = "NONE")]
     None,
@@ -89,29 +80,116 @@ pub enum ElectronicDocumentProfile {
     XRechnung,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, Serialize)]
-pub enum MediaType {
-    #[default]
-    #[serde(rename = "*/*")]
-    Any,
-    #[serde(rename = "application/pdf")]
-    Pdf,
-    #[serde(rename = "application/xml")]
-    Xml,
-    #[serde(rename = "image/jpeg")]
-    Jpeg,
-    #[serde(rename = "image/png")]
-    Png,
-}
+wire_enums! {
+    ArticleType {
+        Product => "PRODUCT",
+        Service => "SERVICE",
+    }
 
-impl MediaType {
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::Any => "*/*",
-            Self::Pdf => "application/pdf",
-            Self::Xml => "application/xml",
-            Self::Jpeg => "image/jpeg",
-            Self::Png => "image/png",
-        }
+    VoucherStatus {
+        Draft => "draft",
+        Open => "open",
+        Paid => "paid",
+        PaidOff => "paidoff",
+        Voided => "voided",
+        Accepted => "accepted",
+        Rejected => "rejected",
+        Transferred => "transferred",
+        SepaDebit => "sepadebit",
+        Overdue => "overdue",
+        Unchecked => "unchecked",
+        Blank => "blank",
+    }
+
+    #[derive(Default)]
+    MediaType {
+        #[default]
+        Any => "*/*",
+        Pdf => "application/pdf",
+        Xml => "application/xml",
+        Jpeg => "image/jpeg",
+        Png => "image/png",
+    }
+
+    VoucherType {
+        SalesInvoice => "salesinvoice",
+        SalesCreditNote => "salescreditnote",
+        PurchaseInvoice => "purchaseinvoice",
+        PurchaseCreditNote => "purchasecreditnote",
+        Invoice => "invoice",
+        DownPaymentInvoice => "downpaymentinvoice",
+        CreditNote => "creditnote",
+        OrderConfirmation => "orderconfirmation",
+        Quotation => "quotation",
+        DeliveryNote => "deliverynote",
+    }
+
+    PaymentStatus {
+        Balanced => "balanced",
+        OpenRevenue => "openRevenue",
+        OpenExpense => "openExpense",
+    }
+
+    PaymentItemType {
+        PartPaymentFinancialTransaction => "partPaymentFinancialTransaction",
+        PartPaymentCreditNote => "partPaymentCreditNote",
+        PartPaymentCashBox => "partPaymentCashBox",
+        ManualPayment => "manualPayment",
+        CashDiscount => "cashDiscount",
+        DunningCosts => "dunningCosts",
+        CurrencyConversion => "currencyConversion",
+        IrrecoverableReceivable => "irrecoverableReceivable",
+    }
+
+    PostingCategoryType {
+        Income => "income",
+        Outgo => "outgo",
+    }
+
+    CountryTaxClassification {
+        Germany => "de",
+        IntraCommunity => "intraCommunity",
+        ThirdPartyCountry => "thirdPartyCountry",
+    }
+
+    DistanceSalesPrinciple {
+        Origin => "ORIGIN",
+        Destination => "DESTINATION",
+    }
+
+    ExecutionInterval {
+        Weekly => "WEEKLY",
+        Biweekly => "BIWEEKLY",
+        Monthly => "MONTHLY",
+        Quarterly => "QUARTERLY",
+        Biannually => "BIANNUALLY",
+        Annually => "ANNUALLY",
+    }
+
+    ExecutionStatus {
+        Active => "ACTIVE",
+        Paused => "PAUSED",
+        Ended => "ENDED",
+    }
+
+    RecurringTemplateSort {
+        CreatedDate => "createdDate",
+        UpdatedDate => "updatedDate",
+        LastExecutionDate => "lastExecutionDate",
+        NextExecutionDate => "nextExecutionDate",
+    }
+
+    VoucherlistSort {
+        VoucherDate => "voucherDate",
+        VoucherNumber => "voucherNumber",
+        CreatedDate => "createdDate",
+        UpdatedDate => "updatedDate",
+    }
+
+    #[derive(Default)]
+    SortDirection {
+        #[default]
+        Descending => "DESC",
+        Ascending => "ASC",
     }
 }

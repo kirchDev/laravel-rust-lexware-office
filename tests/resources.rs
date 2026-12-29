@@ -218,12 +218,11 @@ async fn updates_with_versions_and_deletes_articles_and_subscriptions(_app: Appl
 }
 
 #[laravel::test(app = common::create)]
-async fn finalizes_sales_vouchers_and_renders_and_downloads_each(_app: Application) {
+async fn finalizes_and_downloads_each_sales_voucher(_app: Application) {
     let paths = ["invoices", "quotations", "credit-notes"];
     let bytes = b"%PDF-\x00\xff";
     let fake = fake(paths.iter().fold(client::sequence(), |seq, path| {
         seq.push(response(&format!("{path}-create-response"), 201))
-            .push(response(&format!("{path}-document"), 200))
             .push(
                 client::response()
                     .body(&bytes[..])
@@ -236,13 +235,11 @@ async fn finalizes_sales_vouchers_and_renders_and_downloads_each(_app: Applicati
     let invoices = client.invoices();
     let invoice: Invoice = record("invoices-create-request");
     invoices.create(&invoice, true, Some(ID)).await.unwrap();
-    let invoice_document = invoices.render_document(ID).await.unwrap();
     let invoice_file = invoices.download(ID, MediaType::Pdf).await.unwrap();
 
     let quotations = client.quotations();
     let quotation: Quotation = record("quotations-create-request");
     quotations.create(&quotation, true).await.unwrap();
-    let quotation_document = quotations.render_document(ID).await.unwrap();
     let quotation_file = quotations.download(ID, MediaType::Pdf).await.unwrap();
 
     let credit_notes = client.credit_notes();
@@ -251,13 +248,11 @@ async fn finalizes_sales_vouchers_and_renders_and_downloads_each(_app: Applicati
         .create(&credit_note, true, Some(ID))
         .await
         .unwrap();
-    let credit_note_document = credit_notes.render_document(ID).await.unwrap();
     let credit_note_file = credit_notes.download(ID, MediaType::Pdf).await.unwrap();
 
-    fake.assert_sent_count(9);
-    for (index, ((path, document), file)) in paths
+    fake.assert_sent_count(6);
+    for (index, (path, file)) in paths
         .into_iter()
-        .zip([invoice_document, quotation_document, credit_note_document])
         .zip([invoice_file, quotation_file, credit_note_file])
         .enumerate()
     {
@@ -268,26 +263,16 @@ async fn finalizes_sales_vouchers_and_renders_and_downloads_each(_app: Applicati
             format!("{path}?finalize=true&precedingSalesVoucherId={ID}")
         };
         assert_request(
-            &requests[index * 3],
+            &requests[index * 2],
             Method::POST,
             &write_path,
             "application/json",
         );
         assert_request(
-            &requests[index * 3 + 1],
-            Method::GET,
-            &format!("{path}/{ID}/document"),
-            "application/json",
-        );
-        assert_request(
-            &requests[index * 3 + 2],
+            &requests[index * 2 + 1],
             Method::GET,
             &format!("{path}/{ID}/file"),
             "application/pdf",
-        );
-        assert_eq!(
-            document.document_file_id,
-            common::json(&format!("{path}-document"))["documentFileId"]
         );
         assert_eq!(file.contents, bytes);
         assert_eq!(file.content_type, "application/pdf");

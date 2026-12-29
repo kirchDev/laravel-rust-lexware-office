@@ -1,0 +1,41 @@
+{
+  "archived": false,
+  "voucherDate": "2023-02-22T00:00:00.000+01:00",
+  "address": {
+    "name": "Bike & Ride GmbH & Co. KG",
+    "supplement": "Gebäude 10",
+    "street": "Musterstraße 42",
+    "city": "Freiburg",
+    "zip": "79112",
+    "countryCode": "DE"
+  },
+  "lineItems": [
+    {
+      "type": "custom",
+      "name": "Abus Kabelschloss Primo 590 ",
+      "description": "- 9,5 mm starkes, smoke-mattes Spiralkabel mit integrierter Halterlösung zur Befestigung am Sattelklemmbolzen\n- bewährter Qualitäts-Schließzylinder mit praktischem Wendeschlüssel\n- KabelØ: 9,5 mm, Länge: 150 cm",
+      "quantity": 2,
+      "unitName": "Stück",
+      "unitPrice": null
+    },
+    {
+      "type": "custom",
+      "name": "Energieriegel Testpaket",
+      "quantity": 1,
+      "unitName": "Stück",
+      "unitPrice": null
+    },
+    {
+      "type": "text",
+      "name": "Strukturieren Sie Ihre Belege durch Text-Elemente.",
+      "description": "Das hilft beim Verständnis"
+    }
+  ],
+  "taxConditions": {
+    "taxType": "net"
+  },
+  "title": "Lieferschein",
+  "introduction": "Lieferschein zur Rechnung RE-00020",
+  "deliveryTerms": "Lieferung frei Haus.",
+  "remark": "Folgende Lieferungen/Leistungen schreiben wir Ihnen gut."
+}
